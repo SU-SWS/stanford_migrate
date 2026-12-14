@@ -1,5 +1,11 @@
 # Stanford Migrate
 
+9.4.2
+--------------------------------------------------------------------------------
+_Release Date: 2026-12-14_
+- Replace user_role_grant_permissions(), deprecated in Drupal 11.5
+- Label pull requests major, minor or patch from the info.yml version change (#129)
+
 9.4.0
 --------------------------------------------------------------------------------
 _Release Date: 2026-10-27_
