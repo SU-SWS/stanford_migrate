@@ -3,6 +3,7 @@
 namespace Drupal\Tests\stanford_migrate\Kernel;
 
 use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\user\Entity\Role;
 use Drupal\user\RoleInterface;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -31,7 +32,9 @@ class StanfordMigrateTest extends StanfordMigrateKernelTestBase {
       ->getStorage('user_role')
       ->create(['id' => RoleInterface::AUTHENTICATED_ID])
       ->save();
-    user_role_grant_permissions(RoleInterface::AUTHENTICATED_ID, ['import stanford_migrate migration']);
+    Role::load(RoleInterface::AUTHENTICATED_ID)
+      ->grantPermission('import stanford_migrate migration')
+      ->save();
   }
 
   /**
